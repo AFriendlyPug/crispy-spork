@@ -1,209 +1,326 @@
 :root {
-    --color-primary:   #4e3668; /* base purple                  */
-    --color-secondary: #7a5c9a; /* mid purple — borders, accents */
-    --color-light:     #b89fcc; /* light purple — muted text     */
-    --color-dark:      #2e1f45; /* deep purple — hover states    */
-    --color-link:      #6b5585; /* body-copy purple — desc text  */
+    --table:      #1f1830; /* deep violet: page background   */
+    --table-pool: #3a2d52; /* lighter pool behind the cards  */
+    --stock:      #fcfbf6; /* card stock                      */
+    --text:       #ebdae4; /* pale lilac: page text           */
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #1a0f2e;
+    background-color: var(--table);
+    background-image: radial-gradient(ellipse 70% 55% at 50% 58%, var(--table-pool) 0%, transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
     font-family: 'Lato', sans-serif;
-    padding: 2rem 1rem;
-    position: relative;
-    overflow: hidden;
-}
-
-@keyframes mesh-drift {
-    0%   { transform: translate(0%,    0%)   scale(1);    }
-    25%  { transform: translate(18%,  -20%)  scale(1.1);  }
-    50%  { transform: translate(-20%,  18%)  scale(1.15); }
-    75%  { transform: translate(15%,   22%)  scale(1.08); }
-    100% { transform: translate(0%,    0%)   scale(1);    }
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    inset: -50%;
-    background-image:
-        radial-gradient(at 20% 15%, rgba(235, 218, 228, 0.85) 0px, transparent 40%),
-        radial-gradient(at 80% 10%, rgba(165, 110, 181, 0.85) 0px, transparent 38%),
-        radial-gradient(at 55% 55%, rgba(78, 54, 104, 0.9)   0px, transparent 44%),
-        radial-gradient(at 10% 80%, rgba(158, 137, 154, 0.8) 0px, transparent 36%),
-        radial-gradient(at 85% 75%, rgba(46, 31, 69, 0.9)    0px, transparent 38%),
-        radial-gradient(at 40% 90%, rgba(165, 110, 181, 0.7) 0px, transparent 32%);
-    filter: blur(80px);
-    animation: mesh-drift 18s ease-in-out infinite;
-    z-index: 0;
-}
-
-.card-wrap {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 600px;
-    padding: 1.5rem 0;
-}
-
-.card {
-    background-color: rgba(255, 255, 255, 0.55);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px); 
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #343a40;
-    font-size: 10.5pt;
-    letter-spacing: .25px;
-    border-radius: 1em;
-    padding: 2.5rem;
-    text-align: center;
-}
-
-/* ── avatar ── */
-.avatar-wrap {
-    border-radius: 5px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.35);
-}
-
-.avatar-wrap img {
-    max-height: 150px;
-    max-width: 150px;
-    border-radius: 5px;
-    display: block;
-}
-
-/* ── avatar credit ── */
-.avatar-credit {
-    font-size: .65rem;
-    font-style: italic;
-    color: var(--color-link);
-    margin-top: .35rem;
-    text-align: center;
-}
-
-.avatar-credit a {
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-.avatar-credit a:hover {
-    color: var(--color-dark);
-}
-
-/* ── header: avatar + name ── */
-.card-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1.25rem;
-}
-
-.card-titles h1 {
-    color: var(--color-primary);
-    font-size: 2em;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: .5rem;
-}
-
-.card-titles h4 {
-    font-weight: 400;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-/* ── divider ── */
-.card-divider {
-    width: 50%;
-    border: none;
-    border-top: 1px solid var(--color-secondary);
-    margin: 1.5rem auto;
-}
-
-/* ── tags ── */
-.card-tags {
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 1rem;
-    min-height: 1.2em;
-}
-
-/* ── characters section ── */
-.characters-title {
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--color-primary);
-    margin-bottom: .6rem;
-}
-
-.characters-desc {
-    font-size: .85rem;
-    color: var(--color-link);
+    font-weight: 300;
     line-height: 1.6;
-    margin-bottom: 1rem;
 }
 
-.characters-buttons {
-    display: flex;
-    flex-wrap: wrap;
+.table {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 1rem 3rem;
+}
+
+a { color: inherit; }
+
+/* ── header ── */
+.intro {
+    text-align: center;
+    max-width: 34rem;
+    margin: 0 auto 3.5rem;
+}
+
+.intro h1 {
+    font-weight: 900;
+    font-size: clamp(3.5rem, 12vw, 6rem);
+    line-height: .9;
+    letter-spacing: -.02em;
+}
+
+.intro-meta {
+    font-weight: 400;
+    letter-spacing: .15em;
+    margin: .75rem 0 1.25rem;
+    opacity: .8;
+}
+
+.intro-text {
+    font-size: 1.05rem;
+}
+
+/* ── spread ── */
+.spread {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 15.5rem));
     justify-content: center;
+    gap: 2.5rem;
+}
+
+.tarot {
+    perspective: 1400px;
+    transition: translate .3s ease, rotate .3s ease;
+}
+
+.tarot:nth-child(1) { rotate: -4deg; translate: 0 .9rem; }
+.tarot:nth-child(3) { rotate:  4deg; translate: 0 .9rem; }
+
+.tarot:hover,
+.tarot:focus-within {
+    rotate: 0deg;
+    translate: 0 -.4rem;
+}
+
+.tarot-inner {
+    position: relative;
+    aspect-ratio: 7 / 12;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.tarot.is-flipped .tarot-inner {
+    transform: rotateY(180deg);
+}
+
+/* ── card faces ── */
+.tarot-front,
+.tarot-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 1.5rem 3rem -1rem rgba(10, 6, 18, .7);
+}
+
+.tarot-front {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
     gap: .5rem;
+    padding: .7rem .7rem .9rem;
+    border: none;
+    background-color: var(--stock);
+    color: var(--ink);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
 }
 
-/* ── characters button ── */
-.btn-characters {
-    display: inline-block;
-    padding: .5rem 2rem;
-    border: 1px solid var(--color-secondary);
-    border-radius: 5px;
-    color: var(--color-primary);
-    text-decoration: none;
-    letter-spacing: 2px;
+/* thin inner rule, like a printed card border */
+.tarot-front::after,
+.tarot-back::after {
+    content: '';
+    position: absolute;
+    inset: .35rem;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    opacity: .35;
+    pointer-events: none;
+}
+
+.tarot-numeral {
+    font-weight: 900;
+    letter-spacing: .25em;
+    font-size: .95rem;
+    padding-left: .25em; /* balance the trailing letter-spacing */
+}
+
+.tarot-art {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 50% 50% 6px 6px / 24% 24% 6px 6px;
+    background: radial-gradient(circle at 50% 38%, var(--glow) 0%, var(--ink) 72%);
+}
+
+.tarot-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+}
+
+.tarot-name {
+    font-weight: 900;
     text-transform: uppercase;
-    font-size: .85rem;
-    transition: background-color .2s, color .2s;
+    letter-spacing: .2em;
+    padding-left: .2em;
 }
 
-.btn-characters:hover {
-    background-color: var(--color-primary);
-    color: #fff;
+.tarot-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.75rem 1.25rem 1.25rem;
+    background-color: var(--ink);
+    color: var(--stock);
+    text-align: center;
+    outline: none;
+}
+
+.tarot-back .tarot-numeral {
+    color: var(--pale);
+}
+
+.tarot-back h2 {
+    font-weight: 900;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    margin-top: .6rem;
+}
+
+.tarot-title {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--pale);
+    margin-bottom: 1.25rem;
+}
+
+.tarot-facts {
+    width: 100%;
+    font-size: .9rem;
+}
+
+.tarot-facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .4rem 0;
+    border-top: 1px solid rgba(252, 251, 246, .18);
+}
+
+.tarot-facts dt {
+    font-style: italic;
+    font-weight: 400;
+    opacity: .75;
+}
+
+.tarot-facts dd {
+    font-weight: 400;
+}
+
+.tarot-facts a {
+    text-underline-offset: .2em;
+}
+
+.tarot-link {
+    margin-top: auto;
+    width: 100%;
+    padding: .55rem 1rem;
+    border-radius: 6px;
+    background-color: var(--stock);
+    color: var(--ink);
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.tarot-link:hover {
+    background-color: var(--pale);
+}
+
+.tarot-turn {
+    margin-top: .5rem;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: .85rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+}
+
+.spread-hint {
+    text-align: center;
+    font-style: italic;
+    font-weight: 400;
+    opacity: .7;
+    margin-top: 2.75rem;
 }
 
 /* ── social icons ── */
-.card-socials {
+.socials {
     display: flex;
     justify-content: center;
     gap: 1rem;
+    margin-top: 1.5rem;
 }
 
-.card-socials a {
+.socials a {
     display: inline-flex;
     align-items: center;
     gap: .4rem;
-    color: var(--color-primary);
-    text-decoration: none;
+    font-weight: 400;
     font-size: 1.1rem;
-    transition: color .2s;
+    text-decoration: none;
 }
 
-.card-socials a:hover {
-    color: var(--color-dark);
+.socials a:hover {
+    color: var(--stock);
 }
 
 .social-icon {
     width: 1.1em;
     height: 1.1em;
     color: inherit;
+}
+
+.social-icon-detail {
+    fill: var(--table);
+}
+
+/* ── focus ── */
+.tarot-flip:focus-visible,
+.tarot-back a:focus-visible,
+.socials a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+}
+
+.tarot-back .tarot-flip:focus-visible,
+.tarot-back a:focus-visible {
+    outline-color: var(--pale);
+}
+
+/* ── deal-in on load ── */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes deal {
+        from { opacity: 0; transform: translateY(3rem) scale(.94); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    .tarot {
+        animation: deal .8s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .tarot:nth-child(2) { animation-delay: .12s; }
+    .tarot:nth-child(3) { animation-delay: .24s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarot,
+    .tarot-inner {
+        transition: none;
+    }
+}
+
+/* ── phones ── */
+@media (max-width: 720px) {
+    .table {
+        padding-top: 3rem;
+    }
+
+    .spread {
+        grid-template-columns: minmax(0, 18rem);
+        gap: 2rem;
+    }
+
+    .tarot:nth-child(n) {
+        rotate: 0deg;
+        translate: none;
+    }
 }

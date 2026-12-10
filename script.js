@@ -32,3 +32,24 @@
 
     document.getElementById('meta-line').textContent = age + ' | ' + tz;
 })();
+
+(function () {
+    var cards = document.querySelectorAll('.tarot');
+
+    Array.prototype.forEach.call(cards, function (card) {
+        var front = card.querySelector('.tarot-front');
+        var back  = card.querySelector('.tarot-back');
+
+        card.addEventListener('click', function (e) {
+            if (!e.target.closest('.tarot-flip')) return;
+
+            var flipped = card.classList.toggle('is-flipped');
+            front.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+            front.inert = flipped;
+            back.inert  = !flipped;
+
+            // focus the back face itself so Tab walks through its links in order
+            (flipped ? back : front).focus();
+        });
+    });
+})();

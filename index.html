@@ -1,73 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tamacat.dev</title>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.5.2/css/all.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-<div class="card-wrap">
-    <div class="card">
+<main class="table">
 
-        <!-- HEADER: avatar + name -->
-        <div class="card-header">
-            <div>
-                <div class="avatar-wrap">
-                    <img src="images/azalea/avatar.png" alt="avatar">
-                </div>
-                <p class="avatar-credit">
-                    Art by <a href="https://www.deviantart.com/sirinart95" target="_blank">Sirinart95</a>
-                </p>
-            </div>
-            <div class="card-titles">
-                <h1>Tama</h1>
-                <h4 id="meta-line"></h4>
-            </div>
-        </div>
-
-        <hr class="card-divider">
-
-        <!-- CHARACTERS SECTION -->
-        <p class="characters-desc">
-            Hi, Suprised you found this, if you don't know me I'm Tama or Pug. <br>
-            I enjoy art and like to commission and collect from various places.<br>
-            Here are some of my characters below.
+    <!-- HEADER: name + age/timezone + intro -->
+    <header class="intro">
+        <h1>Tama</h1>
+        <p id="meta-line" class="intro-meta"></p>
+        <p class="intro-text">
+            Hi, surprised you found this! If you don't know me, I'm Tama, or Pug.
+            I enjoy art and like to commission and collect it from all sorts of places.
+            Here are some of my characters.
         </p>
-        <p class="characters-title">Characters</p>
-        <div class="characters-buttons">
-            <a href="https://toyhou.se/24493539.azalea" class="btn-characters">Azalea</a>
-        </div>
+    </header>
 
-        <hr class="card-divider">
+    <!-- SPREAD: one card per character -->
+    <section class="spread" aria-label="Characters">
 
-        <!-- SOCIAL ICONS -->
-        <div class="card-socials">
-            <!---
-            <a href="https://www.twitch.tv/afriendlypug" target="_blank" title="Twitch">
-                <svg class="social-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                    <path fill="currentColor" fill-rule="evenodd" d="M5.7 0L1.4 10.985V55.88h15.284V64h8.597l8.12-8.12h12.418l16.716-16.716V0H5.7zm51.104 36.3L47.25 45.85H31.967l-8.12 8.12v-8.12H10.952V5.73h45.85V36.3zM47.25 16.716v16.716h-5.73V16.716h5.73zm-15.284 0v16.716h-5.73V16.716h5.73z"/>
-                </svg> Twitch
-            </a>
-            -->
-            <a href="https://toyhou.se/TamaCat" target="_blank" title="Toyhou.se">
-                <svg class="social-icon" viewBox="0 0 197.72693 190.30197" aria-hidden="true" focusable="false">
-                    <g transform="translate(6.2923729,-54.858845)">
-                        <path fill="currentColor" d="M -6.2923729,154.22213 92.377447,54.858845 121.69053,84.093271 V 69.076617 h 31.14565 v 46.273543 l 38.59837,38.59837 h -32.36923 v 91.21228 H 25.02776 v -91.10105 z"/>
-                        <path fill="#ffffff" d="m 54.338047,170.6337 v 8.39821 H 70.80075 v 53.94872 h 11.012215 v -54.00434 h 17.920872 c 0,0 2.72e-4,-0.23357 2.72e-4,2.12606 v 51.91208 h 8.966631 v -29.12162 h 26.03469 v 28.76768 h 9.28125 v -61.66526 h -8.96663 v 25.72008 h -26.42796 l 0.22247,-26.09986 z"/>
-                    </g>
-                </svg> Toyhou.se
-            </a>
+        <article class="tarot" style="--ink: #4e3668; --glow: #a56eb5; --pale: #ebdae4;">
+            <div class="tarot-inner">
+                <button class="tarot-flip tarot-front" type="button" aria-pressed="false">
+                    <span class="tarot-numeral">XVIII</span>
+                    <span class="tarot-art"><img src="images/azalea/fullbody.png" alt="" width="768" height="1094"></span>
+                    <span class="tarot-name">Azalea</span>
+                </button>
+                <div class="tarot-back" tabindex="-1" inert>
+                    <p class="tarot-numeral">XVIII</p>
+                    <h2>Azalea</h2>
+                    <p class="tarot-title">Luna Velata</p>
+                    <dl class="tarot-facts">
+                        <div><dt>Pronouns</dt><dd>She/Her</dd></div>
+                        <div><dt>Birthday</dt><dd>3 June</dd></div>
+                        <div><dt>Art</dt><dd><a href="https://www.deviantart.com/sirinart95" target="_blank" rel="noopener">SirinArt95</a></dd></div>
+                    </dl>
+                    <a class="tarot-link" href="https://toyhou.se/24493539.azalea" target="_blank" rel="noopener">View on Toyhou.se</a>
+                    <button class="tarot-flip tarot-turn" type="button">Turn back</button>
+                </div>
+            </div>
+        </article>
 
-        </div>
+        <article class="tarot" style="--ink: #75332e; --glow: #f0c890; --pale: #f0c890;">
+            <div class="tarot-inner">
+                <button class="tarot-flip tarot-front" type="button" aria-pressed="false">
+                    <span class="tarot-numeral">XIX</span>
+                    <span class="tarot-art"><img src="images/phoenix/fullbody.png" alt="" width="768" height="922"></span>
+                    <span class="tarot-name">Phoenix</span>
+                </button>
+                <div class="tarot-back" tabindex="-1" inert>
+                    <p class="tarot-numeral">XIX</p>
+                    <h2>Phoenix</h2>
+                    <p class="tarot-title">Ignis Eternal</p>
+                    <dl class="tarot-facts">
+                        <div><dt>Species</dt><dd>Phoenix</dd></div>
+                        <div><dt>Pronouns</dt><dd>She/Her</dd></div>
+                        <div><dt>Birthday</dt><dd>11 February</dd></div>
+                        <div><dt>Art</dt><dd><a href="https://www.deviantart.com/sirinart95" target="_blank" rel="noopener">SirinArt95</a></dd></div>
+                    </dl>
+                    <a class="tarot-link" href="https://toyhou.se/38583178.phoenix" target="_blank" rel="noopener">View on Toyhou.se</a>
+                    <button class="tarot-flip tarot-turn" type="button">Turn back</button>
+                </div>
+            </div>
+        </article>
 
-    </div>
-</div>
+        <article class="tarot" style="--ink: #353336; --glow: #c6c4c6; --pale: #f0efef;">
+            <div class="tarot-inner">
+                <button class="tarot-flip tarot-front" type="button" aria-pressed="false">
+                    <span class="tarot-numeral">XIV</span>
+                    <span class="tarot-art"><img src="images/temperence/fullbody.png" alt="" width="768" height="913"></span>
+                    <span class="tarot-name">Temperence</span>
+                </button>
+                <div class="tarot-back" tabindex="-1" inert>
+                    <p class="tarot-numeral">XIV</p>
+                    <h2>Temperence</h2>
+                    <p class="tarot-title">Im-Equilibra</p>
+                    <dl class="tarot-facts">
+                        <div><dt>Species</dt><dd>Angel</dd></div>
+                        <div><dt>Pronouns</dt><dd>She/Her</dd></div>
+                        <div><dt>Birthday</dt><dd>24 May</dd></div>
+                        <div><dt>Art</dt><dd><a href="https://www.deviantart.com/sirinart95/art/AUCTION-ABS-8-Closed-1323778574" target="_blank" rel="noopener">SirinArt95</a></dd></div>
+                    </dl>
+                    <a class="tarot-link" href="https://toyhou.se/39972696.angel" target="_blank" rel="noopener">View on Toyhou.se</a>
+                    <button class="tarot-flip tarot-turn" type="button">Turn back</button>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <p class="spread-hint">Tap a card to turn it over</p>
+
+    <!-- SOCIAL ICONS -->
+    <footer class="socials">
+        <!---
+        <a href="https://www.twitch.tv/afriendlypug" target="_blank" title="Twitch">
+            <svg class="social-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path fill="currentColor" fill-rule="evenodd" d="M5.7 0L1.4 10.985V55.88h15.284V64h8.597l8.12-8.12h12.418l16.716-16.716V0H5.7zm51.104 36.3L47.25 45.85H31.967l-8.12 8.12v-8.12H10.952V5.73h45.85V36.3zM47.25 16.716v16.716h-5.73V16.716h5.73zm-15.284 0v16.716h-5.73V16.716h5.73z"/>
+            </svg> Twitch
+        </a>
+        -->
+        <a href="https://toyhou.se/TamaCat" target="_blank" rel="noopener" title="Toyhou.se">
+            <svg class="social-icon" viewBox="0 0 197.72693 190.30197" aria-hidden="true" focusable="false">
+                <g transform="translate(6.2923729,-54.858845)">
+                    <path fill="currentColor" d="M -6.2923729,154.22213 92.377447,54.858845 121.69053,84.093271 V 69.076617 h 31.14565 v 46.273543 l 38.59837,38.59837 h -32.36923 v 91.21228 H 25.02776 v -91.10105 z"/>
+                    <path class="social-icon-detail" d="m 54.338047,170.6337 v 8.39821 H 70.80075 v 53.94872 h 11.012215 v -54.00434 h 17.920872 c 0,0 2.72e-4,-0.23357 2.72e-4,2.12606 v 51.91208 h 8.966631 v -29.12162 h 26.03469 v 28.76768 h 9.28125 v -61.66526 h -8.96663 v 25.72008 h -26.42796 l 0.22247,-26.09986 z"/>
+                </g>
+            </svg> Toyhou.se
+        </a>
+    </footer>
+
+</main>
 
 <script src="script.js"></script>
 </body>
